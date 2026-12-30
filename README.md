@@ -45,7 +45,7 @@ Each B=1 sample had FULL dispatch and one cudaGraphLaunch. Larger samples had NO
 | 4 | 12 | 388.67 | 387.60–390.50 |
 | 8 | 8 | 307.13 | 306.90–308.91 |
 
-The four serving processes together provided 99 completed sessions, 96 sampled forwards, 297 sampled tokens and 19,200 selected kernel events. These counts exclude fixed-input replay. No B=16 serving override was used. The [RTX PRO 6000 claim](https://github.com/vllm-project/vllm-omni/issues/13382#issuecomment-8225379328) specifies precision, TP and batch targets but no exact fixture or token IDs. Cross-device input equivalence remains unverified.
+The four serving processes together provided 99 completed sessions, 96 sampled forwards, 297 sampled tokens and 19,200 selected kernel events. These counts exclude fixed-input replay. No B=16 serving override was used. The [RTX PRO 6000 run](https://github.com/vllm-project/vllm-omni/issues/13382#issuecomment-8230701688) used the same checkpoint, BF16 TP1 and B=1/2/4/8 targets, with offline text prompts and FlashInfer CUTLASS. This B200 run used live audio sessions and FlashInfer TRT-LLM, so the timings aren’t directly comparable.
 
 ## Trace schema
 
